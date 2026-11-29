@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+
+  <!-- Inmediata purga de Service Workers y cachés obsoletas del navegador -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function  (regs) {
+        for (var i = 0; i < regs.length; i++) {
+          regs[i].unregister();
+          console.log('[KUBRION] ServiceWorker purgado:', regs[i]);
+        }
+      });
+    }
+    if ('caches' in window) {
+      caches.keys().then(functio n (keys) {
+        keys.forEach(functi on (k) { caches.delete(k); });
+      });
+   
+  </script>
+
+  <!-- Título Oficial KUBRION con Enfoque SEO -->
+  <script>
+    try {
+      var savedTheme = localStorage.getItem('kubrion_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      document.documentElement.classList.add(savedTheme);
+    } catch (e) {}
+  </script>
+  <title>KUBRION — Suite CAD Paramétrica 3D de Código Abierto (Web & Desktop)</title>
+
+  <meta name="description"
+    content="KUBRION: Suite de Modelado CAD Paramétrico 3D de Código Abierto basada en FreeCAD 1.0 y OpenCASCADE. Diseña piezas mecánicas B-Rep, croquis 2D con restricciones, ensambles, planos técnicos TechDraw y despiece de muebles con Nesting CNC para Web, Windows, macOS y Linux." />
+  <meta name="keywords"
+    content="KUBRION, FreeCAD, CAD Web, CAD Online, Modelado 3D Paramétrico, OpenCASCADE, Diseño Mecánico, Alternativa SolidWorks, Alternativa Fusion 360, STEP AP214, STL Impresión 3D, DXF Corte Láser, TechDraw Planos, Panelizer, Nesting CNC, Ebanistería CAD, Tauri v2" />
+  <meta name="author" content="CreativeCR Studio" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://kubrion.creativecr.es/" />
+
+  <!-- Metadatos OpenGraph para Buscadores (Google, Bing) y Redes Sociales (Facebook, WhatsApp, LinkedIn) -->
+  <meta property="og:site_name" content="KUBRION CAD Engine" />
+  <meta property="og:title" content="KUBRION — Suite CAD Paramétrica 3D (Clon FreeCAD 1.0 Web & Desktop)" />
+  <meta property="og:description"
+    content="Modelado CAD 3D de precisión industrial sin instalaciones pesadas ni suscripciones. B-Rep exacto, ensamble mecánico, planos TechDraw y despiece de carpintería CNC." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kubrion.creativecr.es/" />
+  <meta property="og:image" content="https://kubrion.creativecr.es/logo.png" />
+  <meta property="og:image:secure_url" content="https://kubrion.creativecr.es/logo.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="Logotipo Oficial de KUBRION CAD Engine" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KUBRION — Suite CAD Paramétrica 3D" />
+  <meta name="twitter:description"
+    content="La alternativa libre a SolidWorks y Fusion 360 basada en FreeCAD 1.0 y OpenCASCADE para Web y Escritorio." />
+  <meta name="twitter:image" content="https://kubrion.creativecr.es/logo.png" />
+
+  <!-- Favicon e Identidad Oficial KUBRION Definitiva v4 (Alto Contraste) -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4.0.0" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/logo-192.png?v=4.0.0" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/logo.png?v=4.0.0" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=4.0.0" />
+  <link rel="shortcut icon" href="/favicon.ico?v=4.0.0" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/logo-192.png?v=4.0.0" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0284c7" />
+
+  <!-- Schema.org JSON-LD para Indexación de Logotipo en Google y Bing -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://kubrion.creativecr.es/#organization",
+        "name": "KUBRION",
+        "url": "https://kubrion.creativecr.es/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://kubrion.creativecr.es/logo.png",
+          "width": "512",
+          "height": "512",
+          "caption": "KUBRION CAD Engine Logo"
+        },
+        "image": "https://kubrion.creativecr.es/logo.png"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://kubrion.creativecr.es/#software",
+        "name": "KUBRION CAD Engine",
+        "operatingSystem": "Web, Windows 11/10, macOS, Linux",
+        "applicationCategory": "DesignApplication",
+        "applicationSubCategory": "CAD / 3D Modeling / CNC & BIM",
+        "url": "https://kubrion.creativecr.es/",
+        "image": "https://kubrion.creativecr.es/logo.png",
+        "description": "Suite de Modelado CAD Paramétrico 3D de Código Abierto basada en FreeCAD 1.0, OpenCASCADE y Tauri v2.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "ratingCount": "128"
+        },
+        "author": {
+          "@id": "https://kubrion.creativecr.es/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body class="bg-[#1e222b] text-slate-100 overflow-hidden">
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Gradientes de luz para dar volumen profesional de ingeniería CAD -->
+    <linearGradient id="topFace" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#60a5fa" />
+    </linearGradient>
+    <linearGradient id="leftFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#1e40af" />
+    </linearGradient>
+    <linearGradient id="rightFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b45309" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <!-- Filtro de sombra profesional suave sin fondo sólido -->
+    <filter id="proShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000000" flood-opacity="0.45" />
+    </filter>
+  </defs>
+
+  <!-- Grupo Principal Centrado con Sombra Profesional -->
+  <g filter="url(#proShadow)">
+    
+    <!-- CARA SUPERIOR (Isométrica) -->
+    <polygon points="256,64 416,156 256,248 96,156" fill="url(#topFace)" stroke="#93c5fd" stroke-width="2" stroke-linejoin="round" />
+    
+    <!-- CARA IZQUIERDA (Con la Letra K grabada/estilo CAD) -->
+    <polygon points="96,158 256,248 256,432 96,342" fill="url(#leftFace)" stroke="#3b82f6" stroke-width="2" stroke-linejoin="round" />
+    
+    <!-- CARA DERECHA (Con planos técnicos / esquemáticos grabados) -->
+    <polygon points="256,248 416,158 416,342 256,432" fill="url(#rightFace)" stroke="#fbbf24" stroke-width="2" stroke-linejoin="round" />
+
+    <!-- DETALLES TÉCNICOS Y GEOMÉTRICOS (Estilo CAD Profesional) -->
+    
+    <!-- Sutil grabado de la Letra K en la cara izquierda -->
+    <g transform="translate(140, 200) scale(2.8)" stroke="#93c5fd" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+      <path d="M10,2 L10,30 M10,16 L24,2 M12,14 L24,30" />
+      <circle cx="10" cy="16" r="4" stroke-dasharray="2,2" />
+    </g>
+
+    <!-- Líneas de planos de ingeniería en la cara derecha (Cobre/Bronce) -->
+    <g transform="translate(280, 275) scale(0.9)" stroke="#fef3c7" stroke-width="1.5" fill="none" opacity="0.75">
+      <!-- Marco interior mecanizado -->
+      <rect x="5" y="-20" width="110" height="135" rx="4" stroke-dasharray="none" opacity="0.4" />
+      <!-- Círculos de centros y ejes -->
+      <circle cx="35" cy="45" r="20" />
+      <circle cx="35" cy="45" r="8" />
+      <line x1="10" y1="45" x2="60" y2="45" stroke-dasharray="4,2" />
+      <line x1="35" y1="20" x2="35" y2="70" stroke-dasharray="4,2" />
+      <!-- Cuadros esquemáticos de componentes -->
+      <rect x="75" y="-5" width="30" height="40" />
+      <line x1="75" y1="15" x2="105" y2="15" />
+      <!-- Guías de acotación estilo CAD -->
+      <path d="M5,100 L115,100 M5,105 L5,95 M115,105 L115,95" />
+    </g>
+
+    <!-- Nodos de control paramétrico interactivo (Esquinas clave) -->
+    <circle cx="256" cy="64" r="5" fill="#ffffff" stroke="#1e40af" stroke-width="2" />
+    <circle cx="96" cy="158" r="5" fill="#ffffff" stroke="#1e40af" stroke-width="2" />
+    <circle cx="416" cy="158" r="5" fill="#ffffff" stroke="#1e40af" stroke-width="2" />
+    <circle cx="256" cy="432" r="5" fill="#ef4444" stroke="#ffffff" stroke-width="2" /> <!-- Nodo activo rojo estilo Sketcher -->
+    
+  </g>
+</svg>

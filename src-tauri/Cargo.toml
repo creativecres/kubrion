@@ -1,0 +1,26 @@
+[package]
+name = "kubrion"
+version = "2.0.0"
+description = "KUBRION — Parametric CAD & Industrial Woodworking Suite by CreativeCR"
+authors = ["CreativeCR <contacto@creativecr.es>"]
+license = "Proprietary"
+repository = "https://kubrion.creativecr.es"
+default-run = "kubrion"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
+
