@@ -1,43 +1,67 @@
 <div align="center">
-  
-  <img src="public/logo.png" alt="Panelizer Logo" width="120"/>
 
-  # Panelizer
+  <img src="public/logo.png" alt="KUBRION Logo" width="120"/>
 
-  **A free, fast, browser-based cabinet and plywood designer.** <br>
-  *Turn your ideas into accurate cutlists in minutes.*
+  # KUBRION
 
-  [![Live App](https://img.shields.io/badge/▶_Try_Panelizer_Now-0052FF?style=for-the-badge)](https://pelletier197.github.io/Panelizer/)
+  **Plataforma CAD paramétrica multidisciplinaria — web y escritorio.** <br>
+  *FreeCAD-class parametric modeling + industrial furniture & CNC engine.*
+
   [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+  [![Tauri](https://img.shields.io/badge/Desktop-Tauri_2-24C8D8?style=for-the-badge)](https://tauri.app)
   [![Contributions Welcome](https://img.shields.io/badge/Contributions-Welcome-brightgreen.svg?style=for-the-badge)](CONTRIBUTING.md)
 
   <br>
 
-  ![Demo](public/demo.gif)
-
 </div>
 
----
+KUBRION es una suite CAD paramétrica que corre en el navegador (React + WebGL) y como aplicación de escritorio (Tauri 2). No es una sola herramienta — reúne **13 bancos de trabajo especializados** bajo un mismo modelo paramétrico y un mismo formato de documento.
 
-From idea to cut sheet in minutes. Sketch your piece in 3D, and Panelizer works out every part and lays them out on your plywood sheets, ready for the saw or the CNC.
+## Bancos de trabajo
 
-## ✨ What it does
+| Módulo | Qué hace |
+|---|---|
+| **PartDesign** | Sólidos paramétricos con historial de operaciones |
+| **Sketcher** | Croquis 2D con constraints geométricos y dimensionales |
+| **Part** | Primitivas y operaciones booleanas CSG |
+| **Assembly** | Ensamblajes multi-componente |
+| **TechDraw** | Planos técnicos acotados a partir del modelo |
+| **Cabinet & Panelizer** | Mueblería paramétrica + optimización de corte en tableros (nesting MaxRects, saw kerf, dirección de veta, export `.xlsx`/DXF) |
+| **Spreadsheet** | Hojas de cálculo que alimentan parámetros del modelo |
+| **Draft** | Dibujo 2D/3D rápido |
+| **CAM / Path** | Trayectorias de mecanizado CNC |
+| **Mesh** | Mallas poligonales |
+| **Surface** | Superficies de forma libre |
+| **FEM** | Análisis estructural por elementos finitos |
+| **Render** | Estudio PBR (three-gpu-pathtracer + Blender Cycles) |
 
-- 🛠️ **Design in 3D.** Build your piece from panels: add sides, shelves and backs, then drag them into place. Parts snap together, and Panelizer warns you when two of them overlap.
-- 📐 **Work in your units.** Use millimetres, centimetres or inches. Inches show as fractions, like on a tape measure, and you can type math in any field, such as `23 3/4 + 1/2`.
-- 🪵 **Get a cutlist.** Tell Panelizer which sheets you have, and it lays your parts out on them with as little waste as possible. It respects the wood grain and the width of your saw blade. Print the layout for the saw, or export it as DXF for a CNC.
-- 🎨 **Show it off.** Give each material a finish, like oak, walnut, marble or painted, in any colour. Then open **Present** to see the piece as it will look built, and save a picture for your client.
-- 🔗 **Share it.** Send a link that holds the whole design. It opens on a phone too, so you can check sizes and the cutlist in the shop.
-- 🔒 **Keep it private.** Everything runs in your browser. There's no account, no server, and nothing is uploaded.
+## Desarrollo
 
-## 🤝 Contributing
+Requiere Node.js 20+ y Rust (para la app de escritorio).
 
-Issues and pull requests are welcome. See the [Contributing Guide](CONTRIBUTING.md) to get set up, or [open an issue](https://github.com/pelletier197/panelizer/issues).
+```bash
+npm install
+npm run dev          # dev server en http://localhost:5173
+npm run build        # build de producción a dist/
+npm run tauri:dev    # app de escritorio en modo dev
+npm run tauri:build  # instalador nativo (NSIS / MSI)
+```
 
-## ☕ Support
+Deploy web: publica `dist/` en cualquier host estático (Netlify, GitHub Pages, S3…).
 
-Panelizer is free and always will be. [Buy me a coffee](https://buymeacoffee.com/pelletier197) if you'd like to support it, and don't forget to star the repo!
+## Stack
 
-## 📄 License
+- **React + TypeScript + Vite** — UI y SPA
+- **React Three Fiber** — viewport 3D
+- **Zustand** — estado con undo/redo
+- **Tauri 2** — shell de escritorio multiplataforma
+- **MaxRects** — algoritmo de nesting para el motor de corte
 
-[MIT](LICENSE)
+## Créditos y atribución
+
+- El banco de trabajo **Cabinet & Panelizer** está construido sobre [Panelizer](https://github.com/pelletier197/panelizer) de Sunny Pelletier (MIT) — diseño de muebles y optimización de corte en el navegador.
+- Arquitectura de bancos de trabajo inspirada en [FreeCAD](https://www.freecad.org/).
+
+## Licencia
+
+MIT — ver [LICENSE](LICENSE). Incluye el aviso de copyright del proyecto Panelizer del que deriva el módulo de mueblería.

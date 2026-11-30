@@ -1,6 +1,8 @@
-# Contributing to Panelizer
+# Contributing to KUBRION
 
-This is the developer guide — how the project is built and how to work on it. For what Panelizer does and who it's for, see the [README](README.md).
+This is the developer guide — how the project is built and how to work on it. For what KUBRION does and who it's for, see the [README](README.md).
+
+> Note: the sections below describe the internals of the **Cabinet & Panelizer** workbench (the furniture/cutlist engine, derived from [Panelizer](https://github.com/pelletier197/panelizer)). The same store-and-derived-views architecture applies across the other workbenches.
 
 ## Getting started
 
